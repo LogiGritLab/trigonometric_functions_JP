@@ -468,11 +468,52 @@
 }
 </style>
 <!-- LOGIGRIT:HEAD:END -->
+<!-- LGL:TOOL_UI_CSS:START -->
+<style>
+.lg-brand-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 6px 13px; margin-bottom: 12px; background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(100, 116, 139, 0.28); border-radius: 999px; font-size: 0.78rem;
+  backdrop-filter: blur(6px); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+html[data-lg-theme="dark"] .lg-brand-bar, html[data-theme="dark"] .lg-brand-bar { background: rgba(28, 35, 51, 0.92); border-color: #334155; }
+.lg-brand-home { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; color: #1d4ed8; text-decoration: none; }
+html[data-lg-theme="dark"] .lg-brand-home, html[data-theme="dark"] .lg-brand-home { color: #93c5fd; }
+.lg-brand-home:hover { text-decoration: underline; }
+.lg-brand-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lg-pill-btn {
+  appearance: none; display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px; border: 1.5px solid rgba(100, 116, 139, 0.35);
+  background: rgba(248, 250, 252, 0.92); color: #1e293b; font-size: 0.75rem; font-weight: 700;
+  text-decoration: none; cursor: pointer; transition: all 0.15s ease;
+}
+.lg-pill-btn:hover { border-color: #1d4ed8; color: #1d4ed8; }
+html[data-lg-theme="dark"] .lg-pill-btn, html[data-theme="dark"] .lg-pill-btn { background: #242d42; color: #e2e8f0; border-color: #475569; }
+html[data-lg-theme="dark"] body { background: #141821 !important; color: #eef2ff !important; }
+html[data-lg-theme="dark"] .bg-pattern { opacity: 0.25; }
+html[data-lg-theme="dark"] .card, html[data-lg-theme="dark"] .controls, html[data-lg-theme="dark"] .stat,
+html[data-lg-theme="dark"] .nav-tabs, html[data-lg-theme="dark"] .formula-banner, html[data-lg-theme="dark"] .hint-box,
+html[data-lg-theme="dark"] .lab-controls, html[data-lg-theme="dark"] .lab-summary {
+  background: #1c2333 !important; color: #eef2ff !important; border-color: #334155 !important;
+}
+html[data-lg-theme="dark"] .choice-btn, html[data-lg-theme="dark"] .chip:not(.active),
+html[data-lg-theme="dark"] .btn-tool:not(.active), html[data-lg-theme="dark"] .btn-ghost {
+  background: #242d42 !important; color: #eef2ff !important; border-color: #475569 !important;
+}
+html[data-lg-theme="dark"] .header h1, html[data-lg-theme="dark"] .question-prompt, html[data-lg-theme="dark"] .formula-banner-main { color: #f8fafc !important; }
+</style>
+<!-- LGL:TOOL_UI_CSS:END -->
 </head>
 <body>
   <div class="bg-pattern" aria-hidden="true"></div>
 
   <div class="app">
+<!-- LGL:TOOL_BRAND:START -->
+<div class="lg-brand-bar">
+  <a class="lg-brand-home" href="https://logigritlab.github.io/">← LogiGrit Lab</a>
+  
+</div>
+<!-- LGL:TOOL_BRAND:END -->
     <!-- Top Header -->
     <header class="top-bar">
       <div class="brand">
@@ -1137,7 +1178,7 @@ function generateMutProblem() {
       ];
     } else {
       steps = [
-        "相互関係 $1 + \\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$ からまず $\\cos^2\\theta = \\dfrac{${tr.b * tr.b}}{${tr.c * tr.c}}$ を求めます。",
+        `相互関係 $1 + \\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$ からまず $\\cos^2\\theta = \\dfrac{${tr.b * tr.b}}{${tr.c * tr.c}}$ を求めます。`,
         `さらに $\\sin^2\\theta = 1 - \\cos^2\\theta = \\dfrac{${tr.a * tr.a}}{${tr.c * tr.c}}$`,
         `$${rangeTex}$ （第${quadrant}象限）では $\\sin\\theta ${sSign > 0 ? '>' : '<'} 0$ より、$\\sin \\theta = ${correctVal}$`
       ];
@@ -1148,12 +1189,12 @@ function generateMutProblem() {
     correctVal = (num < 0 ? "-" : "") + `\\dfrac{${Math.abs(num)}}{${den}}`;
     if (qType === 'sin2tan') {
       steps = [
-        "相互関係 $\\sin^2\\theta + \\cos^2\\theta = 1$ より $\\cos\\theta = ${cSign > 0 ? '' : '-'}\\dfrac{${tr.b}}{${tr.c}}$ を求めます。",
+        `相互関係 $\\sin^2\\theta + \\cos^2\\theta = 1$ より $\\cos\\theta = ${cSign > 0 ? '' : '-'}\\dfrac{${tr.b}}{${tr.c}}$ を求めます。`,
         `$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{\\left(${givenVal}\\right)}{\\left(${cSign > 0 ? "" : "-"}\\dfrac{${tr.b}}{${tr.c}}\\right)} = ${correctVal}$`
       ];
     } else {
       steps = [
-        "相互関係 $\\sin^2\\theta + \\cos^2\\theta = 1$ より $\\sin\\theta = ${sSign > 0 ? '' : '-'}\\dfrac{${tr.a}}{${tr.c}}$ を求めます。",
+        `相互関係 $\\sin^2\\theta + \\cos^2\\theta = 1$ より $\\sin\\theta = ${sSign > 0 ? '' : '-'}\\dfrac{${tr.a}}{${tr.c}}$ を求めます。`,
         `$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{\\left(${sSign > 0 ? "" : "-"}\\dfrac{${tr.a}}{${tr.c}}\\right)}{\\left(${givenVal}\\right)} = ${correctVal}$`
       ];
     }
@@ -2195,7 +2236,7 @@ document.addEventListener('keydown', e => {
     }
     return;
   }
-  if (e.key === 'Enter' || e.key === ' ') {
+  if ((e.key === 'Enter' || e.key === ' ') && state.locked) {
     e.preventDefault();
     renderQuestion();
   } else if (!state.locked) {
